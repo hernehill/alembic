@@ -1,6 +1,6 @@
 name = "alembic"
 
-version = "1.8.9.hh.1.0.0"
+version = "1.8.9.hh.1.0.1"
 
 authors = [
     "Sony Pictures Imageworks",
@@ -25,7 +25,7 @@ variants = [
     ["python-3.9", "boost-1.82", "openexr-3.1"],
     ["python-3.10", "boost-1.82", "openexr-3.1"],
     ["python-3.11", "boost-1.82", "openexr-3.1"],
-    ["python-3.13", "boost-1.88", "openexr-3.4"],
+    ["python-3.13", "boost-1.90", "openexr-3.4"],
 ]
 
 
