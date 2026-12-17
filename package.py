@@ -17,10 +17,11 @@ requires = [
     "hdf5",
 ]
 
-private_build_requires = []
+private_build_requires = [
+    "visual_studio",
+]
 
 variants = [
-    ["python-3.7", "boost-1.82", "openexr-3.1"],
     ["python-3.9", "boost-1.82", "openexr-3.1"],
     ["python-3.10", "boost-1.82", "openexr-3.1"],
     ["python-3.11", "boost-1.82", "openexr-3.1"],
@@ -40,14 +41,13 @@ def commands():
     env.ALEMBIC_INCLUDE_DIR = "{root}/include"
 
     env.PATH.append("{root}/bin")
+    env.PATH.append("{root}/lib")
     env.LD_LIBRARY_PATH.append("{root}/lib")
 
     if "python" in resolve:
         python_ver = resolve["python"].version
         if python_ver.major == 3:
-            if python_ver.minor == 7:
-                env.PYTHONPATH.append("{root}/lib/python3.7/site-packages")
-            elif python_ver.minor == 9:
+            if python_ver.minor == 9:
                 env.PYTHONPATH.append("{root}/lib/python3.9/site-packages")
             elif python_ver.minor == 10:
                 env.PYTHONPATH.append("{root}/lib/python3.10/site-packages")
